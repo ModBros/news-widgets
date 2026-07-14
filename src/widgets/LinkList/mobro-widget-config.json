@@ -1,0 +1,305 @@
+{
+  "name": "link_list",
+  "displayName": "Link List",
+  "description": "A news-style list widget that displays an arbitrary number of entries, each with a title (optionally a hyperlink), a short description, and a date.",
+  "filename": "LinkList.tsx",
+  "config": [
+    {
+      "name": "links",
+      "label": "List Items",
+      "description": "Add one entry per row. Each entry is driven by metrics: a title, an optional link URL, an optional description, and an optional date.",
+      "type": "repeater",
+      "config": [
+        {
+          "name": "title_metric",
+          "label": "Title",
+          "description": "The metric whose value is used as the title of this list entry",
+          "type": "metric"
+        },
+        {
+          "name": "link_metric",
+          "label": "Link URL",
+          "description": "The metric whose value is used as the hyperlink URL. When set, the title becomes a clickable link",
+          "type": "metric"
+        },
+        {
+          "name": "description_metric",
+          "label": "Description",
+          "description": "The metric whose value is shown as a short description below the title",
+          "type": "metric"
+        },
+        {
+          "name": "date_metric",
+          "label": "Date",
+          "description": "The metric whose value is shown as the date on the right side of the title row",
+          "type": "metric"
+        }
+      ]
+    },
+    {
+      "label": "Title",
+      "type": "separator"
+    },
+    {
+      "name": "title_color",
+      "label": "Color",
+      "description": "The text color of the entry title",
+      "type": "color"
+    },
+    {
+      "name": "title_font",
+      "label": "Font",
+      "description": "The font family for the entry title",
+      "type": "font"
+    },
+    {
+      "name": "title_font_size",
+      "label": "Font Size",
+      "description": "The font size of the entry title in pixels",
+      "type": "number",
+      "min": 1
+    },
+    {
+      "name": "title_truncation",
+      "label": "Truncation",
+      "description": "How to handle a title that overflows the widget. None shows full text, Ellipsis adds '...' at the end, Running creates a scrolling marquee effect",
+      "type": "select",
+      "defaultValue": "ellipsis",
+      "options": [
+        {
+          "label": "None",
+          "value": "none"
+        },
+        {
+          "label": "Ellipsis",
+          "value": "ellipsis"
+        },
+        {
+          "label": "Running",
+          "value": "running"
+        }
+      ]
+    },
+    {
+      "label": "Description",
+      "type": "separator"
+    },
+    {
+      "name": "description_color",
+      "label": "Color",
+      "description": "The text color of the short description",
+      "type": "color"
+    },
+    {
+      "name": "description_font",
+      "label": "Font",
+      "description": "The font family for the short description",
+      "type": "font"
+    },
+    {
+      "name": "description_font_size",
+      "label": "Font Size",
+      "description": "The font size of the description text in pixels",
+      "type": "number",
+      "min": 1
+    },
+    {
+      "label": "Date",
+      "type": "separator"
+    },
+    {
+      "name": "date_color",
+      "label": "Color",
+      "description": "The text color of the date",
+      "type": "color"
+    },
+    {
+      "name": "date_font_size",
+      "label": "Font Size",
+      "description": "The font size of the date text in pixels",
+      "type": "number",
+      "min": 1
+    },
+    {
+      "name": "time_format",
+      "label": "Time Format",
+      "description": "Choose between 12-hour and 24-hour clock format for date/time metrics",
+      "type": "select",
+      "options": [
+        {
+          "label": "12h",
+          "value": "12h"
+        },
+        {
+          "label": "24h",
+          "value": "24h"
+        }
+      ]
+    },
+    {
+      "name": "hide_time",
+      "label": "Hide Time",
+      "description": "Hides the time portion of date/time metrics",
+      "type": "checkbox"
+    },
+    {
+      "name": "hide_seconds",
+      "label": "Hide Seconds",
+      "description": "Hides seconds from the time display, showing only hours and minutes",
+      "type": "checkbox"
+    },
+    {
+      "name": "date_format",
+      "label": "Date Format",
+      "description": "The order of day, month, and year in the date display",
+      "type": "select",
+      "options": [
+        {
+          "label": "DMY",
+          "value": "D-M-Y"
+        },
+        {
+          "label": "YMD",
+          "value": "Y-M-D"
+        },
+        {
+          "label": "MDY",
+          "value": "M-D-Y"
+        }
+      ]
+    },
+    {
+      "name": "hide_date",
+      "label": "Hide Date",
+      "description": "Hides the date portion of date/time metrics, showing only the time",
+      "type": "checkbox"
+    },
+    {
+      "name": "date_separator",
+      "label": "Separator",
+      "description": "The character used to separate day, month, and year in the date display",
+      "type": "select",
+      "options": [
+        {
+          "label": "Dot",
+          "value": "."
+        },
+        {
+          "label": "Dash",
+          "value": "-"
+        },
+        {
+          "label": "Slash",
+          "value": "/"
+        }
+      ]
+    },
+    {
+      "label": "Divider",
+      "type": "separator"
+    },
+    {
+      "name": "show_divider",
+      "label": "Show Divider",
+      "description": "Draws a horizontal line between list entries",
+      "type": "checkbox"
+    },
+    {
+      "name": "divider_color",
+      "label": "Divider Color",
+      "description": "The color of the horizontal divider line between entries",
+      "type": "color"
+    },
+    {
+      "name": "divider_width",
+      "label": "Divider Width",
+      "description": "The width of the horizontal divider line between entries",
+      "type": "number"
+    },
+    {
+      "label": "Layout",
+      "type": "separator"
+    },
+    {
+      "name": "item_gap",
+      "label": "Item Gap",
+      "description": "The vertical spacing in pixels between list entries",
+      "type": "number",
+      "min": 0
+    }
+  ],
+  "layout": [
+    {
+      "type": "tabs",
+      "children": [
+        {
+          "type": "tab",
+          "label": "Items",
+          "children": [
+            "links"
+          ]
+        },
+        {
+          "type": "tab",
+          "label": "Appearance",
+          "children": [
+            {
+              "type": "fieldset",
+              "label": "Title",
+              "collapsible": true,
+              "children": [
+                "title_color",
+                "title_font",
+                "title_font_size",
+                "title_truncation"
+              ]
+            },
+            {
+              "type": "fieldset",
+              "label": "Description",
+              "collapsible": true,
+              "children": [
+                "description_color",
+                "description_font",
+                "description_font_size"
+              ]
+            },
+            {
+              "type": "fieldset",
+              "label": "Date",
+              "collapsible": true,
+              "children": [
+                "date_color",
+                "date_font_size",
+                "time_format",
+                "hide_time",
+                "hide_seconds",
+                "date_format",
+                "hide_date",
+                "date_separator"
+              ]
+            },
+            {
+              "type": "fieldset",
+              "label": "Divider",
+              "collapsible": true,
+              "children": [
+                "show_divider",
+                "divider_color",
+                "divider_width"
+              ]
+            },
+            {
+              "type": "fieldset",
+              "label": "Layout",
+              "collapsible": true,
+              "children": [
+                "item_gap"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
