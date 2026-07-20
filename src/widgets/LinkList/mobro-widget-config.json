@@ -104,6 +104,22 @@
       "min": 1
     },
     {
+      "name": "description_truncation",
+      "label": "Truncation",
+      "description": "How to handle a description that overflows the widget. None shows full text, Ellipsis adds '...' at the end",
+      "type": "select",
+      "options": [
+        {
+          "label": "None",
+          "value": "none"
+        },
+        {
+          "label": "Ellipsis",
+          "value": "ellipsis"
+        }
+      ]
+    },
+    {
       "label": "Date",
       "type": "separator"
     },
@@ -261,7 +277,8 @@
               "children": [
                 "description_color",
                 "description_font",
-                "description_font_size"
+                "description_font_size",
+                "description_truncation"
               ]
             },
             {

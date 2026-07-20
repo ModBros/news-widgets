@@ -15,6 +15,7 @@ interface LinkItemProps {
   descriptionColor: Color
   descriptionFont: string | null
   descriptionFontSize: number | null
+  descriptionTruncation: string
   dateColor: Color
   dateFontSize: number | null
   dateFormat: string
@@ -128,7 +129,6 @@ const Title = (props: {
           target='_blank'
           rel='noopener noreferrer'
           style={{
-            lineHeight: 0,
             textDecoration: 'none',
             cursor: 'pointer'
           }}
@@ -151,6 +151,7 @@ const LinkItem = (props: LinkItemProps) => {
     descriptionColor,
     descriptionFont,
     descriptionFontSize,
+    descriptionTruncation,
     dateColor,
     dateFontSize,
     dateFormat,
@@ -231,9 +232,10 @@ const LinkItem = (props: LinkItemProps) => {
               ? `${descriptionFontSize}px`
               : undefined,
             margin: '3px 0 0 0',
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap'
+            overflow: descriptionTruncation === 'none' ? undefined : 'hidden',
+            textOverflow:
+              descriptionTruncation === 'ellipsis' ? 'ellipsis' : undefined,
+            whiteSpace: descriptionTruncation === 'none' ? undefined : 'nowrap'
           }}
         >
           {description}

@@ -61,6 +61,10 @@ const LinkList: FunctionComponent = () => {
   })
   const descriptionFont = useFontField({ field: 'description_font' })
   const descriptionFontSize = useNumberField({ field: 'description_font_size' })
+  const descriptionTruncation = useSelectField({
+    field: 'description_truncation',
+    defaultValue: 'none'
+  })
 
   const dateColor = useColorField({
     field: 'date_color',
@@ -110,6 +114,7 @@ const LinkList: FunctionComponent = () => {
             descriptionColor={descriptionColor}
             descriptionFont={descriptionFont}
             descriptionFontSize={descriptionFontSize}
+            descriptionTruncation={descriptionTruncation}
             dateColor={dateColor}
             dateFontSize={dateFontSize}
             dateFormat={dateFormat}
