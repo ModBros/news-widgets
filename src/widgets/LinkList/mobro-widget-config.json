@@ -44,7 +44,11 @@
       "name": "title_color",
       "label": "Color",
       "description": "The text color of the entry title",
-      "type": "color"
+      "type": "color",
+      "defaultValue": {
+        "hex": "#ffffff",
+        "alpha": 1
+      }
     },
     {
       "name": "title_font",
@@ -67,14 +71,17 @@
       "defaultValue": "ellipsis",
       "options": [
         {
+          "icon": "md/MdNotes",
           "label": "None",
           "value": "none"
         },
         {
+          "icon": "md/MdMoreHoriz",
           "label": "Ellipsis",
           "value": "ellipsis"
         },
         {
+          "icon": "md/MdKeyboardDoubleArrowLeft",
           "label": "Running",
           "value": "running"
         }
@@ -88,7 +95,11 @@
       "name": "description_color",
       "label": "Color",
       "description": "The text color of the short description",
-      "type": "color"
+      "type": "color",
+      "defaultValue": {
+        "hex": "#aaaaaa",
+        "alpha": 1
+      }
     },
     {
       "name": "description_font",
@@ -110,14 +121,17 @@
       "type": "select",
       "options": [
         {
+          "icon": "md/MdNotes",
           "label": "None",
           "value": "none"
         },
         {
+          "icon": "md/MdMoreHoriz",
           "label": "Ellipsis",
           "value": "ellipsis"
         }
-      ]
+      ],
+      "defaultValue": "none"
     },
     {
       "label": "Date",
@@ -127,20 +141,25 @@
       "name": "date_color",
       "label": "Color",
       "description": "The text color of the date",
-      "type": "color"
+      "type": "color",
+      "defaultValue": {
+        "hex": "#888888",
+        "alpha": 1
+      }
     },
     {
       "name": "date_font_size",
       "label": "Font Size",
       "description": "The font size of the date text in pixels",
       "type": "number",
+      "defaultValue": 12,
       "min": 1
     },
     {
       "name": "time_format",
       "label": "Time Format",
       "description": "Choose between 12-hour and 24-hour clock format for date/time metrics",
-      "type": "select",
+      "type": "button-group",
       "options": [
         {
           "label": "12h",
@@ -150,7 +169,12 @@
           "label": "24h",
           "value": "24h"
         }
-      ]
+      ],
+      "defaultValue": "24h",
+      "hideIf": {
+        "field": "hide_time",
+        "truthy": true
+      }
     },
     {
       "name": "hide_time",
@@ -162,13 +186,17 @@
       "name": "hide_seconds",
       "label": "Hide Seconds",
       "description": "Hides seconds from the time display, showing only hours and minutes",
-      "type": "checkbox"
+      "type": "checkbox",
+      "hideIf": {
+        "field": "hide_time",
+        "truthy": true
+      }
     },
     {
       "name": "date_format",
       "label": "Date Format",
       "description": "The order of day, month, and year in the date display",
-      "type": "select",
+      "type": "button-group",
       "options": [
         {
           "label": "DMY",
@@ -182,7 +210,8 @@
           "label": "MDY",
           "value": "M-D-Y"
         }
-      ]
+      ],
+      "defaultValue": "Y-M-D"
     },
     {
       "name": "hide_date",
@@ -194,7 +223,7 @@
       "name": "date_separator",
       "label": "Separator",
       "description": "The character used to separate day, month, and year in the date display",
-      "type": "select",
+      "type": "button-group",
       "options": [
         {
           "label": "Dot",
@@ -208,7 +237,8 @@
           "label": "Slash",
           "value": "/"
         }
-      ]
+      ],
+      "defaultValue": "-"
     },
     {
       "label": "Divider",
@@ -224,13 +254,18 @@
       "name": "divider_color",
       "label": "Divider Color",
       "description": "The color of the horizontal divider line between entries",
-      "type": "color"
+      "type": "color",
+      "defaultValue": {
+        "hex": "#444444",
+        "alpha": 1
+      }
     },
     {
       "name": "divider_width",
       "label": "Divider Width",
       "description": "The width of the horizontal divider line between entries",
-      "type": "number"
+      "type": "number",
+      "defaultValue": 1
     },
     {
       "label": "Layout",
@@ -251,9 +286,7 @@
         {
           "type": "tab",
           "label": "Items",
-          "children": [
-            "links"
-          ]
+          "children": ["links"]
         },
         {
           "type": "tab",
@@ -264,9 +297,22 @@
               "label": "Title",
               "collapsible": true,
               "children": [
-                "title_color",
                 "title_font",
-                "title_font_size",
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["title_font_size"]
+                    },
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["title_color"]
+                    }
+                  ]
+                },
                 "title_truncation"
               ]
             },
@@ -275,9 +321,22 @@
               "label": "Description",
               "collapsible": true,
               "children": [
-                "description_color",
                 "description_font",
-                "description_font_size",
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["description_font_size"]
+                    },
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["description_color"]
+                    }
+                  ]
+                },
                 "description_truncation"
               ]
             },
@@ -286,14 +345,44 @@
               "label": "Date",
               "collapsible": true,
               "children": [
-                "date_color",
-                "date_font_size",
-                "time_format",
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["date_font_size"]
+                    },
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["date_color"]
+                    }
+                  ]
+                },
                 "hide_time",
+                "time_format",
                 "hide_seconds",
-                "date_format",
                 "hide_date",
-                "date_separator"
+                {
+                  "type": "row",
+                  "hideIf": {
+                    "field": "hide_date",
+                    "truthy": true
+                  },
+                  "children": [
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["date_format"]
+                    },
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["date_separator"]
+                    }
+                  ]
+                }
               ]
             },
             {
@@ -302,17 +391,32 @@
               "collapsible": true,
               "children": [
                 "show_divider",
-                "divider_color",
-                "divider_width"
+                {
+                  "type": "row",
+                  "visibleIf": {
+                    "field": "show_divider",
+                    "truthy": true
+                  },
+                  "children": [
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["divider_color"]
+                    },
+                    {
+                      "type": "column",
+                      "span": "s-12",
+                      "children": ["divider_width"]
+                    }
+                  ]
+                }
               ]
             },
             {
               "type": "fieldset",
               "label": "Layout",
               "collapsible": true,
-              "children": [
-                "item_gap"
-              ]
+              "children": ["item_gap"]
             }
           ]
         }

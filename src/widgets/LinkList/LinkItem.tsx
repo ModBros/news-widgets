@@ -64,7 +64,14 @@ const StyledTitle = styled.span<{
 }>`
   ${({ $overflow }) => {
     if ($overflow === 'running') {
-      return runningText
+      return css`
+        display: inline-block;
+
+        &.running {
+          position: relative;
+          animation: 5s ${runningText} linear infinite;
+        }
+      `
     }
   }}
 `
@@ -97,6 +104,7 @@ const Title = (props: {
     })
 
     observer.observe(container)
+    observer.observe(text)
 
     return () => {
       observer.disconnect()
